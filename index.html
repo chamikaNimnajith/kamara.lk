@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kamara.lk | Boarding Houses & Annexes in Sri Lanka</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  
+  <!-- Header / Navigation -->
+  <header class="main-header">
+    <div class="header-container container">
+      <div class="logo-area" id="nav-logo">
+        <div class="logo-icon-wrapper">
+          <i data-lucide="home" class="logo-icon"></i>
+        </div>
+        <span class="logo-text">kamara<span>.lk</span></span>
+      </div>
+      
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#" class="nav-link active" data-view="explore"><i data-lucide="compass"></i> <span>Explore</span></a></li>
+          <li><a href="#" class="nav-link" data-view="favorites"><i data-lucide="heart"></i> <span>Favorites</span><span class="badge" id="fav-count">0</span></a></li>
+          <li><a href="#" class="nav-link" data-view="my-notices"><i data-lucide="file-text"></i> <span>My Notices</span><span class="badge" id="my-count">0</span></a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+          <i data-lucide="moon" class="theme-icon-dark"></i>
+          <i data-lucide="sun" class="theme-icon-light"></i>
+        </button>
+
+        <!-- User Authentication Widget -->
+        <div id="auth-controls" class="flex-center" style="gap: 12px;">
+          <!-- Logged Out View -->
+          <button id="btn-login-trigger" class="secondary-btn">
+            <i data-lucide="user"></i> <span>Login</span>
+          </button>
+          
+          <!-- Logged In View -->
+          <div id="user-profile-widget" class="user-profile-badge hidden">
+            <i data-lucide="user-check" class="user-avatar-icon"></i>
+            <span id="user-greeting">Hi, Nalin</span>
+            <button id="btn-logout" class="logout-icon-btn" title="Log Out">
+              <i data-lucide="log-out"></i>
+            </button>
+          </div>
+        </div>
+
+        <button id="btn-post-notice" class="primary-btn">
+          <i data-lucide="plus"></i> <span>Post Notice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="#" class="mobile-nav-link active" data-view="explore">
+      <i data-lucide="compass"></i>
+      <span>Explore</span>
+    </a>
+    <a href="#" class="mobile-nav-link" data-view="favorites">
+      <div class="badge-wrapper">
+        <i data-lucide="heart"></i>
+        <span class="badge" id="fav-count-mobile">0</span>
+      </div>
+      <span>Favorites</span>
+    </a>
+    <a href="#" class="mobile-nav-link" data-view="my-notices">
+      <div class="badge-wrapper">
+        <i data-lucide="file-text"></i>
+        <span class="badge" id="my-count-mobile">0</span>
+      </div>
+      <span>My Notices</span>
+    </a>
+    <a href="#" class="mobile-nav-link" id="mobile-btn-post">
+      <i data-lucide="plus-circle"></i>
+      <span>Post</span>
+    </a>
+  </nav>
+
+  <!-- Hero Banner Area -->
+  <section class="hero-section" id="hero-banner">
+    <div class="hero-bg-accent"></div>
+    <div class="container hero-container">
+      <h1 class="hero-title animate-up">Find Your Perfect Kamara</h1>
+      <p class="hero-subtitle animate-up delay-100">Boarding rooms, annexes, and shared spaces in Colombo, Moratuwa, Malabe, and near major Sri Lankan universities.</p>
+      
+      <!-- Search Dashboard -->
+      <div class="search-dashboard animate-up delay-200">
+        <div class="search-input-group">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search by location (e.g. Katubedda, Kelaniya)...">
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-select-group">
+          <i data-lucide="graduation-cap" class="search-icon"></i>
+          <select id="hub-select">
+            <option value="all">All Locations/Hubs</option>
+            <option value="colombo-jobs">Colombo Job Zones</option>
+            <option value="uom">Moratuwa Uni (UoM)</option>
+            <option value="uok">Kelaniya Uni (UoK)</option>
+            <option value="uoc">Colombo Uni (UoC)</option>
+            <option value="usj">Jayewardenepura Uni (USJ)</option>
+            <option value="sliit">SLIIT Malabe</option>
+            <option value="uop">Peradeniya Uni (UoP)</option>
+          </select>
+        </div>
+        <button class="search-btn" id="search-trigger-btn">
+          <i data-lucide="sliders-horizontal"></i> <span>Search</span>
+        </button>
+      </div>
+      
+      <!-- Quick Categories -->
+      <div class="quick-categories animate-up delay-300">
+        <span class="quick-label">Quick Search:</span>
+        <button class="quick-tag" data-tag="girls">Girls Only</button>
+        <button class="quick-tag" data-tag="boys">Boys Only</button>
+        <button class="quick-tag" data-tag="annex">Private Annexes</button>
+        <button class="quick-tag" data-tag="uom">Moratuwa UoM</button>
+        <button class="quick-tag" data-tag="sliit">SLIIT Malabe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Layout Container -->
+  <main class="main-content container">
+    
+    <!-- Active view title banner -->
+    <div class="view-header" id="current-view-header">
+      <h2 id="view-title">Explore Boarding Options</h2>
+      <p id="view-subtitle">Showing listings matching your requirements.</p>
+    </div>
+
+    <div class="content-grid">
+      
+      <!-- Left Sidebar: Advanced Filters (Only visible on Explore view) -->
+      <aside class="filter-sidebar" id="sidebar-filters">
+        <div class="sidebar-sticky-wrapper">
+          <div class="filter-header">
+            <h3>Filters</h3>
+            <button id="btn-reset-filters" class="text-btn">Reset All</button>
+          </div>
+          
+          <div class="filter-body">
+            <!-- Price Range (LKR) -->
+            <div class="filter-group">
+              <label class="filter-label">Monthly Rent Limit (LKR)</label>
+              <div class="price-slider-container">
+                <input type="range" id="price-slider" min="3000" max="60000" step="1000" value="60000">
+                <div class="price-range-display">
+                  <span>Rs. 3k</span>
+                  <strong id="price-value">Rs. 60,000</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gender Preference -->
+            <div class="filter-group">
+              <label class="filter-label">Gender Restriction</label>
+              <div class="segmented-control" id="gender-filter">
+                <button class="segment active" data-value="all">Any</button>
+                <button class="segment" data-value="boys">Boys Only</button>
+                <button class="segment" data-value="girls">Girls Only</button>
+              </div>
+            </div>
+
+            <!-- Property Type selector inside sidebar -->
+            <div class="filter-group">
+              <label class="filter-label">Property Type</label>
+              <select id="type-select-sidebar" style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background-color: var(--bg-secondary); color: var(--text-primary);">
+                <option value="all">All Types</option>
+                <option value="bodim">Boarding Room (Bodim)</option>
+                <option value="annex">Annex</option>
+                <option value="single-room">Single Room</option>
+                <option value="shared-room">Shared Room</option>
+                <option value="apartment">Apartment</option>
+              </select>
+            </div>
+            
+            <!-- Amenities Checklist -->
+            <div class="filter-group">
+              <label class="filter-label">Facilities Included</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Wi-Fi">
+                  <span class="checkbox-checkmark"></span>
+                  Wi-Fi
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Water & Electricity Included">
+                  <span class="checkbox-checkmark"></span>
+                  Utility Bills Free
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Attached Bathroom">
+                  <span class="checkbox-checkmark"></span>
+                  Attached Bathroom
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Meals Provided (Optional)">
+                  <span class="checkbox-checkmark"></span>
+                  Meals Available
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Air Conditioning">
+                  <span class="checkbox-checkmark"></span>
+                  A/C
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Parking">
+                  <span class="checkbox-checkmark"></span>
+                  Parking space
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Furnished">
+                  <span class="checkbox-checkmark"></span>
+                  Furnished
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="amenity-filter" value="Private Pantry/Kitchen">
+                  <span class="checkbox-checkmark"></span>
+                  Pantry / Kitchen
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Listings Grid -->
+      <section class="listings-container">
+        <!-- Toolbar (Mobile filter button & sorting) -->
+        <div class="listings-toolbar">
+          <div class="listing-count-txt">
+            <span id="results-count">0</span> rooms available
+          </div>
+          <div class="toolbar-actions">
+            <button id="mobile-filter-trigger" class="secondary-btn flex-center">
+              <i data-lucide="sliders-horizontal"></i>
+              <span>Filters</span>
+            </button>
+            <div class="sort-selector">
+              <label for="sort-select"><i data-lucide="arrow-up-down"></i> Sort:</label>
+              <select id="sort-select">
+                <option value="newest">Newest First</option>
+                <option value="price-asc">Rent: Low to High</option>
+                <option value="price-desc">Rent: High to Low</option>
+                <option value="keymoney-asc">Key Money: Least First</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="listings-grid" id="listings-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Empty State Container -->
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-icon-wrapper">
+            <i data-lucide="frown" class="empty-icon"></i>
+          </div>
+          <h3 id="empty-title">No rooms found</h3>
+          <p id="empty-desc">Try clearing your filters or search keywords to see more properties.</p>
+          <button id="empty-action-btn" class="primary-btn mt-1">Reset Filters</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Modal: User Authentication (Login / Sign Up) -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal-card auth-card">
+      <div class="modal-header">
+        <h3><i data-lucide="user-plus" class="modal-header-icon"></i> Account Portal</h3>
+        <button class="close-modal-btn" data-close="auth-modal">&times;</button>
+      </div>
+
+      <div class="auth-tabs-wrapper">
+        <button type="button" class="auth-tab active" id="auth-login-tab">Log In</button>
+        <button type="button" class="auth-tab" id="auth-signup-tab">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="login-username" class="required">Username</label>
+            <input type="text" id="login-username" placeholder="e.g. ranjith99" required>
+            <span class="error-msg">Username is required.</span>
+          </div>
+          <div class="form-group">
+            <label for="login-password" class="required">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+            <span class="error-msg">Password is required.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" data-close="auth-modal">Cancel</button>
+          <button type="submit" class="primary-btn">Sign In</button>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="hidden">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="signup-username" class="required">Username</label>
+            <input type="text" id="signup-username" placeholder="e.g. ranjith99" required>
+            <span class="error-msg">Please enter a valid username (min 3 characters).</span>
+          </div>
+          <div class="form-group">
+            <label for="signup-email" class="required">Email Address</label>
+            <input type="email" id="signup-email" placeholder="e.g. ranjith@gmail.com" required>
+            <span class="error-msg">Please enter a valid email address.</span>
+          </div>
+          <div class="form-group">
+            <label for="signup-password" class="required">Password</label>
+            <input type="password" id="signup-password" placeholder="••••••••" required>
+            <span class="error-msg">Password must be at least 6 characters.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" data-close="auth-modal">Cancel</button>
+          <button type="submit" class="success-btn">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Post/Edit Notice Form -->
+  <div class="modal-backdrop hidden" id="notice-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-form-title"><i data-lucide="plus-circle" class="modal-header-icon"></i> Post a Notice</h3>
+        <button class="close-modal-btn" data-close="notice-modal">&times;</button>
+      </div>
+      
+      <form id="notice-form" novalidate>
+        <input type="hidden" id="notice-edit-id">
+        <div class="modal-body">
+          
+          <div class="form-tabs">
+            <button type="button" class="form-tab-btn active" data-tab="tab-basics">1. Basics</button>
+            <button type="button" class="form-tab-btn" data-tab="tab-details">2. Features</button>
+            <button type="button" class="form-tab-btn" data-tab="tab-media">3. Media & Contact</button>
+          </div>
+
+          <!-- TAB 1: Basics -->
+          <div class="form-tab-content active" id="tab-basics">
+            <div class="form-group">
+              <label for="form-title" class="required">Notice Title</label>
+              <input type="text" id="form-title" placeholder="e.g. Secure Girls' Boarding Room close to UoM Campus" required>
+              <span class="error-msg">Please enter a descriptive title (min 8 characters).</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="form-type" class="required">Property Type</label>
+                <select id="form-type" required>
+                  <option value="" disabled selected>Select Type</option>
+                  <option value="bodim">Boarding Room (Bodim)</option>
+                  <option value="annex">Annex</option>
+                  <option value="single-room">Single Private Room</option>
+                  <option value="shared-room">Shared Room</option>
+                  <option value="apartment">Apartment</option>
+                </select>
+                <span class="error-msg">Please select a type.</span>
+              </div>
+              <div class="form-group flex-1">
+                <label for="form-rent" class="required">Monthly Rent (LKR)</label>
+                <input type="number" id="form-rent" placeholder="e.g. 10000" min="1000" required>
+                <span class="error-msg">Please enter a valid monthly rent amount (min Rs. 1,000).</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="form-gender" class="required">Gender Restriction</label>
+                <select id="form-gender" required>
+                  <option value="" disabled selected>Select Gender Option</option>
+                  <option value="any">Boys or Girls (Any)</option>
+                  <option value="girls">Girls Only</option>
+                  <option value="boys">Boys Only</option>
+                </select>
+                <span class="error-msg">Please select gender preference.</span>
+              </div>
+              <div class="form-group flex-1">
+                <label for="form-keymoney">Key Money Deposit (Months)</label>
+                <select id="form-keymoney">
+                  <option value="0">No Key Money</option>
+                  <option value="1">1 Month</option>
+                  <option value="2" selected>2 Months</option>
+                  <option value="3">3 Months</option>
+                  <option value="4">4 Months</option>
+                  <option value="5">5 Months</option>
+                  <option value="6">6 Months</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="form-location" class="required">Location / Address</label>
+              <input type="text" id="form-location" placeholder="e.g. 24/A, Bandaranayake Mawatha, Katubedda" required>
+              <span class="error-msg">Please enter a specific address/location.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="form-description" class="required">Description</label>
+              <textarea id="form-description" rows="4" placeholder="Mention distance to campus, nearby bus stops, utility bills details, availability of study areas, meals, security details..." required></textarea>
+              <span class="error-msg">Please enter a description (min 20 characters).</span>
+            </div>
+          </div>
+
+          <!-- TAB 2: Details -->
+          <div class="form-tab-content hidden" id="tab-details">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="form-hub">Closest Hub / University</label>
+                <select id="form-hub">
+                  <option value="none">None / Other City</option>
+                  <option value="colombo-jobs">Colombo Job Zones</option>
+                  <option value="uom">Moratuwa Uni (UoM)</option>
+                  <option value="uok">Kelaniya Uni (UoK)</option>
+                  <option value="uoc">Colombo Uni (UoC)</option>
+                  <option value="usj">Jayewardenepura Uni (USJ)</option>
+                  <option value="sliit">SLIIT Malabe</option>
+                  <option value="uop">Peradeniya Uni (UoP)</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label for="form-bedrooms">Beds in Room</label>
+                <input type="number" id="form-bedrooms" placeholder="e.g. 2" min="1" value="1">
+              </div>
+              <div class="form-group flex-1">
+                <label for="form-bathrooms">Bathrooms</label>
+                <input type="number" id="form-bathrooms" placeholder="e.g. 1" min="0" step="0.5" value="1">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-sub-label">Select Amenities Included</label>
+              <div class="form-checkbox-grid">
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Wi-Fi">
+                  <span class="checkbox-checkmark"></span>
+                  Wi-Fi
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Water & Electricity Included">
+                  <span class="checkbox-checkmark"></span>
+                  Bills Included
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Attached Bathroom">
+                  <span class="checkbox-checkmark"></span>
+                  Attached Bathroom
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Meals Provided (Optional)">
+                  <span class="checkbox-checkmark"></span>
+                  Meals Provided
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Air Conditioning">
+                  <span class="checkbox-checkmark"></span>
+                  A/C
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Parking">
+                  <span class="checkbox-checkmark"></span>
+                  Parking Space
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Furnished">
+                  <span class="checkbox-checkmark"></span>
+                  Furnished
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" name="form-amenity" value="Private Pantry/Kitchen">
+                  <span class="checkbox-checkmark"></span>
+                  Kitchen / Pantry
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Media & Contact -->
+          <div class="form-tab-content hidden" id="tab-media">
+            
+            <div class="form-group">
+              <label class="form-sub-label">Property Photo</label>
+              <div class="media-selector-modes">
+                <button type="button" class="mode-btn active" id="mode-presets">Choose Preset</button>
+                <button type="button" class="mode-btn" id="mode-upload">Upload Custom</button>
+                <button type="button" class="mode-btn" id="mode-url">Enter Web URL</button>
+              </div>
+
+              <!-- Content: Preset Choices -->
+              <div class="media-content-panel active" id="panel-presets">
+                <div class="preset-img-grid" id="presets-grid">
+                  <!-- Injected by JS -->
+                </div>
+                <input type="hidden" id="form-image-preset-url">
+              </div>
+
+              <!-- Content: Custom Upload -->
+              <div class="media-content-panel hidden" id="panel-upload">
+                <div class="file-uploader-box">
+                  <i data-lucide="cloud-upload" class="upload-icon"></i>
+                  <p>Drag & drop property photo, or <span>browse files</span></p>
+                  <span class="file-info-txt">Supports PNG, JPG (Max 2MB)</span>
+                  <input type="file" id="form-image-file" accept="image/*">
+                </div>
+                <div class="preview-upload-wrapper hidden" id="upload-preview-container">
+                  <img id="upload-preview-img" src="#" alt="Upload preview">
+                  <button type="button" id="btn-remove-upload" class="remove-btn">&times;</button>
+                </div>
+              </div>
+
+              <!-- Content: Web URL -->
+              <div class="media-content-panel hidden" id="panel-url">
+                <input type="url" id="form-image-url" placeholder="https://images.unsplash.com/photo-...">
+                <p class="input-helper">Provide a direct link to an online image of the property.</p>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="form-group">
+              <label for="form-contact-name" class="required">Landlord / Contact Name</label>
+              <input type="text" id="form-contact-name" placeholder="e.g. Mrs. Jayasekara" required>
+              <span class="error-msg">Please enter landlord's name.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="form-contact-phone" class="required">Contact Phone</label>
+                <input type="tel" id="form-contact-phone" placeholder="e.g. +94 77 123 4567" required>
+                <span class="error-msg">Please enter a valid Sri Lankan phone number (e.g. +94XX or 07XX).</span>
+              </div>
+              <div class="form-group flex-1">
+                <label for="form-contact-email" class="required">Contact Email</label>
+                <input type="email" id="form-contact-email" placeholder="e.g. jayasekara@gmail.com" required>
+                <span class="error-msg">Please enter a valid email address.</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <div class="footer-actions-left">
+            <button type="button" class="secondary-btn hidden" id="btn-prev-tab">Previous</button>
+          </div>
+          <div class="footer-actions-right">
+            <button type="button" class="secondary-btn" data-close="notice-modal">Cancel</button>
+            <button type="button" class="primary-btn" id="btn-next-tab">Next Step</button>
+            <button type="submit" class="success-btn hidden" id="btn-submit-form">Publish Notice</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Notice Details Expanded View -->
+  <div class="modal-backdrop hidden" id="details-modal">
+    <div class="modal-card wide">
+      <button class="close-modal-btn absolute-close" data-close="details-modal">&times;</button>
+      
+      <div class="details-split-container">
+        
+        <!-- Left Side: Image Gallery -->
+        <div class="details-media-showcase">
+          <div class="gallery-main-wrapper">
+            <button class="gallery-nav-btn prev-btn" id="detail-gallery-prev" title="Previous image">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <img id="detail-image" src="" alt="Property Photo">
+            <button class="gallery-nav-btn next-btn" id="detail-gallery-next" title="Next image">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+          
+          <div class="gallery-thumbnails" id="detail-thumbnails">
+            <!-- Thumbnails injected by JS -->
+          </div>
+
+          <span class="property-badge" id="detail-type-badge">Type</span>
+          
+          <button id="detail-fav-btn" class="fav-floating-btn" title="Add to favorites">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+
+        <!-- Right Side: Details Information -->
+        <div class="details-info-showcase">
+          <div class="details-info-header">
+            <div class="details-date" id="detail-date"><i data-lucide="calendar"></i> Posted 3 days ago</div>
+            <h2 id="detail-title">Girls' Boarding Room near Moratuwa University</h2>
+            <div class="detail-location-wrapper">
+              <i data-lucide="map-pin"></i>
+              <span id="detail-location">Katubedda, Moratuwa</span>
+            </div>
+          </div>
+
+          <div class="detail-rent-strip">
+            <div class="rent-amount"><span id="detail-rent">Rs. 8,500</span> <small>/ month</small></div>
+            <div class="rent-status"><span class="status-indicator"></span> Active</div>
+          </div>
+
+          <!-- Specs grid -->
+          <div class="detail-specs-grid">
+            <div class="spec-tile">
+              <i data-lucide="user-check"></i>
+              <div>
+                <strong id="detail-gender-spec" style="text-transform: capitalize;">Girls Only</strong>
+                <span>Restrictions</span>
+              </div>
+            </div>
+            <div class="spec-tile">
+              <i data-lucide="coins"></i>
+              <div>
+                <strong id="detail-keymoney-spec">3 Months</strong>
+                <span>Key Money</span>
+              </div>
+            </div>
+            <div class="spec-tile">
+              <i data-lucide="bed-double"></i>
+              <div>
+                <strong id="detail-beds">2 Beds</strong>
+                <span>Room Capacity</span>
+              </div>
+            </div>
+            <div class="spec-tile">
+              <i data-lucide="bath"></i>
+              <div>
+                <strong id="detail-baths">1 Bath</strong>
+                <span>Bathrooms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h4>Description</h4>
+            <p id="detail-description">Description text goes here.</p>
+          </div>
+
+          <div class="detail-section">
+            <h4>Facilities Included</h4>
+            <div class="detail-amenities-tags" id="detail-amenities">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <div class="detail-section contact-card">
+            <h4>Landlord / Caretaker Contact</h4>
+            <div class="landlord-info">
+              <div class="landlord-avatar">
+                <i data-lucide="user"></i>
+              </div>
+              <div class="landlord-details">
+                <strong id="detail-contact-name">Mrs. Jayasekara</strong>
+                <span>Property Owner / Caretaker</span>
+              </div>
+            </div>
+            
+            <div class="contact-methods">
+              <a href="#" id="detail-contact-phone" class="contact-method-link">
+                <i data-lucide="phone"></i>
+                <span class="contact-val">Phone</span>
+              </a>
+              <a href="#" id="detail-contact-email" class="contact-method-link">
+                <i data-lucide="mail"></i>
+                <span class="contact-val">Email</span>
+              </a>
+            </div>
+            
+            <!-- Quick simulated message box -->
+            <form id="landlord-msg-form" class="mt-1">
+              <div class="msg-input-group">
+                <input type="text" id="landlord-msg-input" placeholder="Ask about room availability or schedule a visit..." required>
+                <button type="submit" class="msg-send-btn" title="Send message"><i data-lucide="send"></i></button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Discussions / Comments thread -->
+          <div class="detail-section discussions-panel">
+            <h4>Discussions & Questions</h4>
+            <div class="comments-thread" id="comments-list">
+              <!-- Rendered dynamically -->
+            </div>
+            <form id="comment-post-form" class="comment-input-form mt-1">
+              <div class="comment-input-row">
+                <input type="text" id="comment-text-input" placeholder="Ask a question or comment on this listing..." required>
+                <button type="submit" id="btn-submit-comment" class="comment-send-btn" title="Post comment"><i data-lucide="message-square"></i></button>
+              </div>
+              <span id="comment-auth-note" class="comment-auth-warning">You must be logged in to comment.</span>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Modal: Mobile Filters -->
+  <div class="mobile-filter-drawer hidden" id="mobile-filter-drawer">
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <h3>Filter Rooms</h3>
+        <button id="close-drawer-btn" class="close-drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-body-container">
+        <!-- JS will clone search sidebar here for mobile, or we manage it dynamically -->
+      </div>
+      <div class="drawer-footer">
+        <button id="drawer-reset-btn" class="secondary-btn">Reset All</button>
+        <button id="drawer-apply-btn" class="primary-btn">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Center -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo-area">
+          <div class="logo-icon-wrapper">
+            <i data-lucide="home" class="logo-icon"></i>
+          </div>
+          <span class="logo-text">kamara<span>.lk</span></span>
+        </div>
+        <p class="footer-desc mt-1">Connecting young job holders and university students with comfortable, budget-friendly rooms and annexes across Sri Lanka.</p>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#" class="footer-nav-link" data-view="explore">All Boarding Rooms</a></li>
+          <li><a href="#" class="footer-nav-link" data-view="favorites">My Bookmarks</a></li>
+          <li><a href="#" class="footer-nav-link" data-view="my-notices">My Posted Adverts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Student Guides</h4>
+        <ul>
+          <li><a href="#">Moratuwa UoM Guide</a></li>
+          <li><a href="#">Malabe Student Housing</a></li>
+          <li><a href="#">Safety & Caretaker Advice</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom container">
+      <p>&copy; 2026 kamara.lk Sri Lanka. All rights reserved. Created for Sri Lankan youth.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="seed-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
